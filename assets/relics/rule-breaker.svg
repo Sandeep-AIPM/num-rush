@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M10 59 V24 Q10 6 32 6 Q54 6 54 24 V59Z"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M10 59 V24 Q10 6 32 6 Q54 6 54 24 V59Z" fill="#8C9BBB" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M10 59 V24 Q10 6 32 6 Q54 6 54 24 V59Z" fill="#E4EBF7" transform="translate(-3.6 -3.6)"/></g>
+  <path d="M43 17 H25.5 L23.6 31.5 Q30 27.6 36.4 30 Q43 32.8 43 41 Q43 50.4 33.4 51.6 Q26.2 52.4 21.6 48.4" fill="none" stroke="#2A2C54" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 6 L29 24.5 L39 31 L27.5 45 L35 59" fill="none" stroke="#14102b" stroke-width="7.4" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M38 6 L29 24.5 L39 31 L27.5 45 L35 59" fill="none" stroke="#FFE24D" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <ellipse cx="19" cy="14" rx="3.8" ry="1.9" transform="rotate(-35 19 14)" fill="#fff"/>
+</svg>

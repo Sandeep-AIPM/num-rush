@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M11 52C7 27 23 9 56 7C58 38 41 57 14 55Z"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M15 52L9 59" fill="none" stroke="#14102b" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 52L9 59" fill="none" stroke="#7A4A1E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 52C7 27 23 9 56 7C58 38 41 57 14 55Z" fill="#16A83E" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M11 52C7 27 23 9 56 7C58 38 41 57 14 55Z" fill="#69EE74" transform="translate(-3.4 -3.4)"/></g>
+  <path d="M13 54C24 40 37 26 51 13" fill="none" stroke="#0B7A2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 41C26 35 30 32 35 31M33 31C32 26 35 22 40 21M30 36C35 38 38 38 42 36M39 27C42 29 45 29 48 28" fill="none" stroke="#0B7A2A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="20" cy="21" rx="3.4" ry="1.6" transform="rotate(-52 20 21)" fill="#fff"/>
+</svg>

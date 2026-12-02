@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0e13">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Num Rush">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="icons/app-icon-180.png">
+  <title>Num Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Press+Start+2P&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+  <div id="nrViewport">
+  <div id="nrStage">
+  <div id="app">
+    <!-- One top bar: stage + health | score + multiplier | coins · timer · pause.
+         Every readout is a small label over a value, all values on one line. -->
+    <div class="hud-stack">
+    <!-- BUILD_21: one dark bar. Left: stage label, health, then the perk row and the relic row (they wrap downward). Centre: a tab that hangs
+         from the bar with the score over the multiplier. Right: coins (icon and number) and the pause button. The timer still runs, it is just not shown here. -->
+    <header class="topbar">
+      <div class="tb-left" id="hudLeft">
+        <div class="stat-label stage" id="stage">STAGE 1</div>
+        <div class="hp-row">
+          <div class="health" aria-label="Health">
+            <div class="health-ghost" id="healthGhost"></div>
+            <div class="health-fill" id="healthFill"></div>
+            <div class="health-text" id="healthText">100 / 100</div>
+          </div>
+        </div>
+        <!-- the perk row and the relic row hang under the bar, left of the reserved center column; no box behind them -->
+        <div class="hud-icons" id="hudIcons">
+          <div class="perk-bar hidden" id="perkBar" aria-label="Perks"></div>
+          <div class="relic-bar hidden" id="relicBar" aria-label="Relics"></div>
+        </div>
+      </div>
+      <!-- BUILD_23 B: in the shop the relic row moves here, to the right side of the top row (mirroring the perks) -->
+      <div class="hud-icons-r" id="hudIconsR"></div>
+      <div class="tb-tab" id="scoreTab">
+        <div class="shop-word" id="shopWord"></div>
+        <div class="tab-label" id="scoreLabel">Score</div>
+        <div class="score-line"><div class="stat-value score" id="score">0</div><div class="mult" id="mult">×1.00</div></div>
+        <div class="double-tag hidden" id="doubleTag">Next card ×2</div>
+      </div>
+      <div class="tb-right">
+        <div class="coins" id="coins"><span class="coin-icon"></span><span class="stat-value" id="coinsText">0</span></div>
+        <div class="timer" id="timer" title="Run time">00:00</div>
+        <button class="pause-btn" id="pauseBtn" title="Pause" aria-label="Pause"><span></span><span></span></button>
+      </div>
+    </header>
+    </div>
+
+    <main class="arena">
+      <div class="enemy" id="enemy">
+        <div class="phase-dots hidden" id="phaseDots" aria-label="Boss progress"></div>
+        <div class="enemy-label" id="enemyLabel">TARGET</div>
+        <div class="enemy-num" id="enemyNum">0</div>
+        <div class="rule-banner hidden" id="ruleLine" role="note"></div>
+        <div class="popup" id="popup"></div>
+      </div>
+      <aside class="mathlog" id="mathLog" aria-label="Math so far">
+        <div class="mathlog-title">YOUR MOVES</div>
+        <div class="mathlog-start" id="logStart"></div>
+        <ol class="history" id="history"></ol>
+      </aside>
+      <div class="deck-pile" id="deckPile" title="Cards left to draw this fight">
+        <div class="pile" id="pile"></div>
+        <div class="pile-count" id="pileCount">0</div>
+        <div class="pile-label" id="pileLabel">CARDS LEFT</div>
+      </div>
+      <div class="boss-preview hidden" id="bossPreview" aria-hidden="true"></div>
+      <div class="room-level hidden" id="room"><div class="room-panel" id="roomPanel"></div></div>
+    </main>
+
+    <button class="surrender-btn hidden" id="surrenderBtn" aria-describedby="surrenderTip">
+      <span class="flag" aria-hidden="true"></span><span id="surrenderText">Surrender</span>
+      <span class="surrender-tip" id="surrenderTip" role="tooltip"></span>
+    </button>
+
+    <button class="surrender-btn skip-btn hidden" id="skipBtn">
+      <svg class="skip-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7zM12 5l8 7-8 7z"/></svg><span id="skipBtnText">Skip</span>
+    </button>
+
+    <button class="surrender-btn skip-btn tut-skip hidden" id="tutSkipBtn"><span id="tutSkipText">Skip tutorial</span></button>
+
+    <footer class="tray">
+      <div class="flip-prompt hidden" id="flipPrompt" role="status">
+        <span id="flipPromptText">Pick a card in your hand to flip</span>
+      </div>
+      <div class="activation" id="activation" aria-hidden="true">
+        <div class="act act-double hidden" id="actDouble" title="Double is waiting for a number card">2×</div>
+        <div class="act act-flip hidden" id="actFlip" title="Pick a card to flip">±</div>
+      </div>
+      <div class="hand-full" id="handFull">Hand full</div>
+      <div class="mull-bar hidden" id="mullBar"><span class="mull-hint" id="mullHint"></span><button class="btn" id="mullThrow"></button><button class="btn btn-ghost" id="mullKeep"></button></div>
+      <div class="hand" id="hand"></div>
+    </footer>
+
+    <div class="overlay hidden" id="result"><div class="panel" id="resultPanel"></div></div>
+    <div class="overlay hidden" id="shop"><div class="shop-panel" id="shopPanel"></div><div class="shop-zoom hidden" id="shopZoom"></div></div>
+    <div class="overlay hidden" id="deckView"><div class="panel deck-viewer" id="deckViewPanel" role="dialog" aria-label="Your deck"></div></div>
+    <div class="overlay screen hidden" id="path"><div class="path-wrap" id="pathPanel"></div></div>
+
+    <div class="overlay hidden" id="pause">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <div class="pause-time" id="pauseTime">00:00</div>
+        <div class="toggles" id="pauseRows"></div> <!-- BUILD_26 B2: the same rows as the Settings panel, built by one function in game.js -->
+        <div class="pause-actions">
+          <button class="btn" id="resumeBtn">Resume</button>
+          <button class="btn btn-ghost" id="pauseSaveExit"></button>
+          <button class="btn btn-danger" id="pauseGiveUp"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay screen hidden" id="home">
+      <!-- BUILD_26 B1: icon buttons in the corners: the trophy (Leaderboard) and the book (Collection) top-left, the gear (Settings) top-right -->
+      <nav class="menu-corner left" aria-label="Menu">
+        <button class="menu-ico trophy" id="boardBtn" data-label="Leaderboard" aria-label="Leaderboard"><svg class="mi-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gTrophy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset=".55" stop-color="#FFC21F"/><stop offset="1" stop-color="#E08A00"/></linearGradient><linearGradient id="gTrophyBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77B00"/><stop offset="1" stop-color="#8F5200"/></linearGradient></defs>
+            <path d="M16 13H7c0 13 5 19 14 21" fill="none" stroke="#3B2400" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 13H7c0 13 5 19 14 21" fill="none" stroke="#FFC21F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48 13h9c0 13-5 19-14 21" fill="none" stroke="#3B2400" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 13h9c0 13-5 19-14 21" fill="none" stroke="#FFC21F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 40h8v8h-8z" fill="url(#gTrophyBase)" stroke="#3B2400" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="19" y="47" width="26" height="8" rx="2.5" fill="url(#gTrophy)" stroke="#3B2400" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="14" y="55" width="36" height="5" rx="2" fill="url(#gTrophyBase)" stroke="#3B2400" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M15 7h34v16c0 11-7 18-17 18S15 34 15 23z" fill="url(#gTrophy)" stroke="#3B2400" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M20 12c0 11 3 18 8 23" fill="none" stroke="#FFF6C8" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="22" r="9" fill="#FFF2B0" stroke="#3B2400" stroke-width="3"/>
+            <path d="M32 15.5l2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#E08A00" stroke="#8F5200" stroke-width="1" stroke-linejoin="round"/></svg><b class="mi-rank hidden" id="menuRank"></b></button>
+        <button class="menu-ico" id="bookBtn" data-label="Collection" aria-label="Collection"><svg class="mi-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE5A52"/><stop offset="1" stop-color="#B02522"/></linearGradient></defs>
+            <path d="M39 44v18l5-4.5 5 4.5V44z" fill="#2F7BE0" stroke="#10306B" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="11" y="6" width="42" height="50" rx="5" fill="url(#gBook)" stroke="#4A0F0E" stroke-width="3.2"/>
+            <path d="M11 11a5 5 0 0 1 5-5h4v50h-4a5 5 0 0 1-5-5z" fill="#8F1D1B" stroke="#4A0F0E" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M21 8v46" stroke="#FFC21F" stroke-width="2.4"/>
+            <path d="M53 6v9h-9" fill="none" stroke="#FFC21F" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M53 56v-9h-9" fill="none" stroke="#FFC21F" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <rect x="26" y="19" width="20" height="16" rx="3" fill="#FFD34D" stroke="#4A0F0E" stroke-width="2.6"/>
+            <path d="M36 22.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#B02522"/></svg></button>
+      </nav>
+      <nav class="menu-corner right" aria-label="Settings">
+        <button class="menu-ico" id="gearBtn" data-label="Settings" aria-label="Settings"><svg class="mi-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gGear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E9F2"/><stop offset="1" stop-color="#8C96AA"/></linearGradient></defs>
+            <g stroke="#1B2030" stroke-width="3" stroke-linejoin="round" fill="url(#gGear)"><g id="gearTeeth"><rect x="27" y="4" width="10" height="14" rx="2"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(45 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(90 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(135 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(180 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(225 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(270 32 32)"/><rect x="27" y="4" width="10" height="14" rx="2" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="19"/></g>
+            <circle cx="32" cy="32" r="7.5" fill="#1B2030" stroke="#1B2030" stroke-width="2"/><path d="M22 24a14 14 0 0 1 8-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg></button>
+      </nav>
+      <div class="home">
+        <h1 class="logo">NUM<span>RUSH</span></h1>
+        <p class="tagline">Bring every number to <b>0</b>.</p>
+        <div class="best-pill" id="bestPill" title="Your personal best"><span class="trophy-ico" aria-hidden="true"></span><span id="bestLabel">Best</span><b class="best-num">0</b></div>
+        <button class="btn btn-big hidden" id="continueBtn"></button>
+        <button class="btn btn-big" id="playBtn">Play</button>
+        <div class="home-perks" id="perksRow">
+          <button class="btn btn-big btn-perks" id="perksBtn"><span>Perks</span><i class="perks-dot" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD_26 B2: Settings (the same list and the same code as the pause menu) -->
+    <div class="overlay screen hidden" id="settings">
+      <div class="panel settings-panel">
+        <h2 id="settingsTitle">Settings</h2>
+        <div class="toggles" id="settingsRows"></div>
+        <div class="settings-extra">
+          <button class="btn btn-ghost btn-replay hidden" id="changeNameBtn"></button>
+          <button class="btn btn-ghost btn-replay" id="replayBtn">Replay tutorial</button>
+        </div>
+        <button class="btn" id="settingsBack">Back</button>
+      </div>
+    </div>
+
+    <!-- BUILD_26 C: the Collection book -->
+    <div class="overlay screen hidden" id="collection"></div>
+
+    <!-- Perks (BUILD_13 §4, BUILD_32 A1): one vertical, scrollable list of wide bars, bought with shards. -->
+    <div class="overlay screen hidden" id="perks">
+      <div class="perks-screen">
+        <header class="perks-top">
+          <button class="btn" id="perksBack">Back</button>
+          <h2 id="perksTitle">Perks</h2>
+          <div class="shard-pill shard-bal big" title="Your shards"></div>
+        </header>
+        <div class="perks-list" id="perksList">
+          <div class="perks-grid" id="perksGrid"></div>
+          <div class="perks-fade" id="perksFade" aria-hidden="true"></div>
+          <div class="perks-track" id="perksTrack" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard (BUILD_15 D3): the local top 10. -->
+    <div class="overlay screen hidden" id="board">
+      <div class="perks-screen board-screen">
+        <header class="perks-top">
+          <button class="btn" id="boardBack">Back</button>
+          <h2 class="board-title"><svg class="bt-trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 7h34v16c0 11-7 18-17 18S15 34 15 23z" fill="#F5B800" stroke="#3B2400" stroke-width="4" stroke-linejoin="round"/><path d="M16 13H7c0 13 5 19 14 21M48 13h9c0 13-5 19-14 21" fill="none" stroke="#F5B800" stroke-width="4.5" stroke-linecap="round"/><rect x="28" y="40" width="8" height="9" fill="#C77B00" stroke="#3B2400" stroke-width="3"/><rect x="16" y="49" width="32" height="9" rx="2" fill="#F5B800" stroke="#3B2400" stroke-width="3"/></svg><span id="boardTitle">Leaderboard</span></h2>
+          <span></span>
+        </header>
+        <div class="board-podium" id="boardPodium"></div>
+        <div class="bd-row bd-head" id="boardHead"></div>
+        <div class="board-list" id="boardList"></div>
+        <div class="board-pin" id="boardPin"></div>
+      </div>
+    </div>
+
+    <!-- BUILD_25 C1: asked once, before the first run -->
+    <div class="overlay screen hidden" id="nameStep">
+      <div class="name-step">
+        <h2 id="nsTitle"></h2>
+        <input id="nsInput" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="nsStatus nsHint">
+        <div class="ns-status" id="nsStatus" role="status" aria-live="polite"></div>
+        <button class="btn btn-big" id="nsConfirm"></button>
+        <p class="ns-hint" id="nsHint"></p>
+        <button class="btn btn-ghost btn-small hidden" id="nsSkip"></button>
+        <button class="btn btn-ghost btn-small hidden" id="nsCancel"></button>
+      </div>
+    </div>
+
+    <!-- Sharpening Stone picker (BUILD_15 §3.8). -->
+    <div class="overlay screen hidden" id="stonePicker"></div>
+
+    <!-- Pocket Card reveal (BUILD_13 §3.2): shown before stage 1 when the perk is owned. -->
+    <div class="overlay screen hidden" id="reveal"><div class="reveal-panel" id="revealPanel"></div></div>
+
+    <!-- BUILD_23 E: asked before a saved run is thrown away -->
+    <div class="overlay hidden" id="newRunAsk">
+      <div class="panel">
+        <h2 class="bad" id="askTitle"></h2>
+        <p class="quit-text" id="askText"></p>
+        <div class="quit-actions">
+          <button class="btn btn-ghost" id="askKeep"></button>
+          <button class="btn btn-danger" id="askStart"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="skipAsk">
+      <div class="panel">
+        <h2 id="skipTitle"></h2>
+        <p class="quit-text" id="skipText"></p>
+        <div class="quit-actions">
+          <button class="btn btn-ghost" id="skipNo"></button>
+          <button class="btn" id="skipYes"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="quit">
+      <div class="panel">
+        <h2 class="bad" id="quitTitle"></h2>
+        <p class="quit-text" id="quitText"></p>
+        <div class="quit-actions">
+          <button class="btn btn-ghost" id="quitNo"></button>
+          <button class="btn btn-danger" id="quitYes"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="end"><div class="panel" id="endPanel"></div></div>
+
+    <!-- Guided tours (stage 1 and first shop): dims the screen except the spotlighted part. -->
+    <div class="coach-layer hidden" id="coachLayer">
+      <div class="spot" id="spot"></div>
+      <div class="bubble" id="tourBubble"></div>
+    </div>
+    <!-- Non-blocking tip bubble used while you play. -->
+    <div class="bubble hint-bubble hidden" id="hintBubble"></div>
+  </div>
+  </div>
+  </div>
+
+  <!-- BUILD_19: the rotate screen (touch devices in portrait), the loading state, the stage-info overlay and the safe-area probe sit outside the stage. -->
+  <div id="nrRotate" role="alert" aria-live="assertive">
+    <!-- a plain phone outline that tips from upright to sideways -->
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="rot-ico"><rect x="18" y="6" width="28" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><line x1="28" y1="12" x2="36" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="52" x2="36" y2="52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="rot-title" id="nrRotateTitle"></div>
+    <div class="rot-sub" id="nrRotateSub"></div>
+    <div class="rot-hint" id="nrRotateHint"></div>
+  </div>
+  <div id="nrLoading"><span id="nrLoadingText"></span></div>
+  <div id="nrInsets" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="stage.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

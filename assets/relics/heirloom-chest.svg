@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs>
+    <filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <g id="silh"><circle cx="32" cy="32" r="24.2"/><circle cx="32" cy="7.2" r="3.1"/><circle cx="40.48" cy="8.7" r="3.1"/><circle cx="47.94" cy="13" r="3.1"/><circle cx="53.48" cy="19.6" r="3.1"/><circle cx="56.42" cy="27.69" r="3.1"/><circle cx="56.42" cy="36.31" r="3.1"/><circle cx="53.48" cy="44.4" r="3.1"/><circle cx="47.94" cy="51" r="3.1"/><circle cx="40.48" cy="55.3" r="3.1"/><circle cx="32" cy="56.8" r="3.1"/><circle cx="23.52" cy="55.3" r="3.1"/><circle cx="16.06" cy="51" r="3.1"/><circle cx="10.52" cy="44.4" r="3.1"/><circle cx="7.58" cy="36.31" r="3.1"/><circle cx="7.58" cy="27.69" r="3.1"/><circle cx="10.52" cy="19.6" r="3.1"/><circle cx="16.06" cy="13" r="3.1"/><circle cx="23.52" cy="8.7" r="3.1"/></g>
+    <g id="face">
+      <use href="#silh" fill="#3a2108" stroke="#3a2108" stroke-width="5.4" stroke-linejoin="round"/>
+      <use href="#silh" fill="#F2B21E"/>
+      <path d="M52.3 39.4A21.6 21.6 0 0 1 11.7 39.4" fill="none" stroke="#D9860F" stroke-width="4.6" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="18.6" fill="#B8700C"/>
+      <circle cx="32" cy="32.6" r="16.9" fill="#FFCB3F"/>
+      <path d="M11 21.5A22 22 0 0 1 25 10.2" fill="none" stroke="#FFF1B0" stroke-width="3.4" stroke-linecap="round"/>
+      <g stroke-linejoin="round">
+        <path transform="translate(0.9 1.1)" d="M22.4 43.6V21h6.2L35.4 33V21h6.2v22.6h-6.2L28.6 31.6v12Z" fill="#FFF3B8" stroke="#FFF3B8" stroke-width="1.2"/>
+        <path d="M22.4 43.6V21h6.2L35.4 33V21h6.2v22.6h-6.2L28.6 31.6v12Z" fill="#7A3C05" stroke="#7A3C05" stroke-width="1.2"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="33" cy="58.5" rx="26" ry="3.6" fill="#000" opacity=".35" filter="url(#sh)"/>
+  <!-- the body: the front face and the side that turns away to the right -->
+  <path d="M34 37L57 31V52L34 58Z" fill="#8E4617" stroke="#3a2108" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 33L34 37V58L7 54Z" fill="#C26A27" stroke="#3a2108" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M9 37.5L9 52" stroke="#E7954B" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  <!-- a strap across the body (front and side) -->
+  <path d="M7 42L34 46V49L7 45Z" fill="#F2B21E" stroke="#3a2108" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 46L57 40V43L34 49Z" fill="#C98A12" stroke="#3a2108" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- the barrel lid: its curved top and right end, then the front arch -->
+  <path d="M34 37C35 24 29 15 20.5 14.5L43.5 8.5C52 9.5 58 19 57 31Z" fill="#C97426" stroke="#3a2108" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 33C6 21 12 14 20.5 14.5C29 15 35 24 34 37Z" fill="#F29A3A" stroke="#3a2108" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 28C10.5 22 13.5 18.6 18 17.6" fill="none" stroke="#FFD08A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- the gold seam strap where the lid meets the body, with rivets -->
+  <path d="M7 33L34 37V40.4L7 36.4Z" fill="#F2B21E" stroke="#3a2108" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 37L57 31V34.4L34 40.4Z" fill="#C98A12" stroke="#3a2108" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="11.5" cy="35.1" r="1" fill="#7A3C05"/><circle cx="29.5" cy="37.8" r="1" fill="#7A3C05"/><circle cx="41" cy="37" r="1" fill="#6B3504"/><circle cx="52" cy="34.6" r="1" fill="#6B3504"/>
+  <!-- the N coin medallion on the lid -->
+  <use href="#face" transform="translate(20.5 25.2) rotate(0) scale(0.25) translate(-32 -32)"/>
+  <!-- a round padlock hanging from the hasp -->
+  <path d="M17.2 36.2h6.6v4.2h-6.6Z" fill="#C98A12" stroke="#3a2108" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M18.9 41V38.6a1.6 1.6 0 0 1 3.2 0V41" fill="none" stroke="#3a2108" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M18.9 41V38.6a1.6 1.6 0 0 1 3.2 0V41" fill="none" stroke="#D8DEEA" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M16.6 41.4h8.8a1.4 1.4 0 0 1 1.4 1.4v4.4a2.6 2.6 0 0 1-2.6 2.6h-6.4a2.6 2.6 0 0 1-2.6-2.6v-4.4a1.4 1.4 0 0 1 1.4-1.4Z" fill="#F2B21E" stroke="#3a2108" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="21" cy="44.7" r="1.35" fill="#5B2E04"/><path d="M21 45.2v2.3" stroke="#5B2E04" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

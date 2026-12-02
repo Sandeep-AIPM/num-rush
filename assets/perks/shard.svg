@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="gem"><path d="M32 3L49 18.5L44 54L29.5 62L15 51L13.5 21Z"/></clipPath></defs>
+  <!-- thick dark outline -->
+  <path d="M32 3L49 18.5L44 54L29.5 62L15 51L13.5 21Z" fill="#231241" stroke="#231241" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#gem)">
+    <!-- five flat facets of one crystal, lit from the upper left -->
+    <path d="M32 3L13.5 21L30 28Z" fill="#CDB8FF"/>
+    <path d="M32 3L49 18.5L30 28Z" fill="#A47CF4"/>
+    <path d="M13.5 21L30 28L29.5 62L15 51Z" fill="#8E63E8"/>
+    <path d="M30 28L49 18.5L44 54L29.5 62Z" fill="#6A3FC4"/>
+    <path d="M13.5 21L15 51L22 44Z" fill="#B391F7"/>
+    <!-- the cut edges: a light ridge down the middle and under the crown -->
+    <path d="M30 28L29.5 62" stroke="#D9C8FF" stroke-width="1.6" fill="none" opacity=".7"/>
+    <path d="M13.5 21L30 28L49 18.5" stroke="#E6DAFF" stroke-width="1.4" fill="none" opacity=".75" stroke-linejoin="round"/>
+    <!-- a glint on the crown -->
+    <path d="M22.5 14.5L27 11.2L28.6 17.6L24 20.4Z" fill="#fff" opacity=".9"/>
+  </g>
+  <path d="M32 3L49 18.5L44 54L29.5 62L15 51L13.5 21Z" fill="none" stroke="#231241" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

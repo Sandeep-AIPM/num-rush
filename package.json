@@ -1,0 +1,11 @@
+{
+  "name": "num-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Num Rush: a math card roguelike for the browser. Reach zero to win.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M6 19H58V27.5a4.5 4.5 0 0 0 0 9V45H6V36.5a4.5 4.5 0 0 0 0 -9Z" transform="rotate(-12 32 32)"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M6 19H58V27.5a4.5 4.5 0 0 0 0 9V45H6V36.5a4.5 4.5 0 0 0 0 -9Z" transform="rotate(-12 32 32)" fill="#E8541E" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M6 19H58V27.5a4.5 4.5 0 0 0 0 9V45H6V36.5a4.5 4.5 0 0 0 0 -9Z" fill="#FFA46B" transform="rotate(-12 32 32) translate(-3.6 -3.6)"/></g>
+  <path d="M46 22.5V41.5" fill="none" stroke="#FFE0C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.2 3.6" transform="rotate(-12 32 32)"/>
+  <path d="M13 32H34M27 24.5L35 32L27 39.5" fill="none" stroke="#14102b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-12 32 32)"/>
+  <path d="M13 32H34M27 24.5L35 32L27 39.5" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-12 32 32)"/>
+  <ellipse cx="15" cy="20.5" rx="3.6" ry="1.6" transform="rotate(-30 15 20.5)" fill="#fff"/>
+</svg>

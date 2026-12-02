@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M16 41 A9 9 0 0 1 16 25 A10.5 10.5 0 0 1 28 13.5 A12.5 12.5 0 0 1 49 22 A9.5 9.5 0 0 1 49 41Z"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M16 41 A9 9 0 0 1 16 25 A10.5 10.5 0 0 1 28 13.5 A12.5 12.5 0 0 1 49 22 A9.5 9.5 0 0 1 49 41Z" fill="#B5CEF0" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M16 41 A9 9 0 0 1 16 25 A10.5 10.5 0 0 1 28 13.5 A12.5 12.5 0 0 1 49 22 A9.5 9.5 0 0 1 49 41Z" fill="#FFFFFF" transform="translate(-3.6 -3.6)"/></g>
+  <path d="M5 51.5 H28 q8 0 8 -6 q0 -4.2 -4.2 -4.2" fill="none" stroke="#14102b" stroke-width="7.800000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 51.5 H28 q8 0 8 -6 q0 -4.2 -4.2 -4.2" fill="none" stroke="#3FA6FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 58 H48 q8 0 8 -5.6 q0 -3.8 -4 -3.8" fill="none" stroke="#14102b" stroke-width="7.800000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 58 H48 q8 0 8 -5.6 q0 -3.8 -4 -3.8" fill="none" stroke="#3FA6FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="23" cy="22" rx="3.6" ry="2" transform="rotate(-50 23 22)" fill="#fff"/>
+</svg>

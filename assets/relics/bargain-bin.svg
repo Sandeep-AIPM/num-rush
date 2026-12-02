@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M7 31 L28 9.5 H51 Q56 9.5 56 14.5 V38 L35 59 Q32 61.8 29 59 L9 40 Q4.6 35.6 7 31Z"/></clipPath><clipPath id="c2"><path d="M42.8 19.5a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0Z"/></clipPath><clipPath id="c3"><path d="M22.7 31.4a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z"/></clipPath><clipPath id="c4"><path d="M34.1 41.6a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M7 31 L28 9.5 H51 Q56 9.5 56 14.5 V38 L35 59 Q32 61.8 29 59 L9 40 Q4.6 35.6 7 31Z" fill="#D1263C" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M7 31 L28 9.5 H51 Q56 9.5 56 14.5 V38 L35 59 Q32 61.8 29 59 L9 40 Q4.6 35.6 7 31Z" fill="#FF626B" transform="translate(-3.6 -3.6)"/></g>
+  <path d="M42.8 19.5a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0Z" fill="#14102b" stroke="#14102b" stroke-width="0.01" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c2)"><path d="M42.8 19.5a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0Z" fill="#14102b" transform="translate(0 0)"/></g>
+  <path d="M40.5 26.5 L25.5 44.5" fill="none" stroke="#14102b" stroke-width="7.800000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.5 26.5 L25.5 44.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.7 31.4a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#D5DDF0" stroke="#14102b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c3)"><path d="M22.7 31.4a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#FFFFFF" transform="translate(-1.2 -1.2)"/></g>
+  <path d="M34.1 41.6a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#D5DDF0" stroke="#14102b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c4)"><path d="M34.1 41.6a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#FFFFFF" transform="translate(-1.2 -1.2)"/></g>
+  <ellipse cx="17.5" cy="27" rx="3.6" ry="2" transform="rotate(-45 17.5 27)" fill="#fff"/>
+</svg>

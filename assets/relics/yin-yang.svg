@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter><clipPath id="c1"><path d="M7 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z"/></clipPath><clipPath id="c2"><path d="M27.6 20.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"/></clipPath><clipPath id="c3"><path d="M27.6 45.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"/></clipPath></defs>
+  <ellipse cx="33" cy="60.5" rx="20" ry="3" fill="#000" opacity=".32" filter="url(#sh)"/>
+  <path d="M7 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z" fill="#CBD3EA" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c1)"><path d="M7 33a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z" fill="#FFFFFF" transform="translate(-3.6 -3.6)"/></g>
+  <path d="M32 8 A25 25 0 0 1 32 58 A12.5 12.5 0 0 1 32 33 A12.5 12.5 0 0 0 32 8Z" fill="#2E2670"/>
+  <path d="M27.6 20.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z" fill="#2E2670" stroke="#14102b" stroke-width="0.01" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c2)"><path d="M27.6 20.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z" fill="#2E2670" transform="translate(0 0)"/></g>
+  <path d="M27.6 45.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z" fill="#FFFFFF" stroke="#14102b" stroke-width="0.01" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#c3)"><path d="M27.6 45.5a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z" fill="#FFFFFF" transform="translate(0 0)"/></g>
+  <path d="M32 8 A25 25 0 0 1 32 58 A25 25 0 0 1 32 8Z" fill="none" stroke="#14102b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="44.5" cy="22" rx="3.6" ry="1.9" transform="rotate(-40 44.5 22)" fill="#fff"/>
+</svg>

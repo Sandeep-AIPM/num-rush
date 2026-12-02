@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" data-style="color">
+  <defs>
+    <filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <g id="silh"><circle cx="32" cy="32" r="24.2"/><circle cx="32" cy="7.2" r="3.1"/><circle cx="40.48" cy="8.7" r="3.1"/><circle cx="47.94" cy="13" r="3.1"/><circle cx="53.48" cy="19.6" r="3.1"/><circle cx="56.42" cy="27.69" r="3.1"/><circle cx="56.42" cy="36.31" r="3.1"/><circle cx="53.48" cy="44.4" r="3.1"/><circle cx="47.94" cy="51" r="3.1"/><circle cx="40.48" cy="55.3" r="3.1"/><circle cx="32" cy="56.8" r="3.1"/><circle cx="23.52" cy="55.3" r="3.1"/><circle cx="16.06" cy="51" r="3.1"/><circle cx="10.52" cy="44.4" r="3.1"/><circle cx="7.58" cy="36.31" r="3.1"/><circle cx="7.58" cy="27.69" r="3.1"/><circle cx="10.52" cy="19.6" r="3.1"/><circle cx="16.06" cy="13" r="3.1"/><circle cx="23.52" cy="8.7" r="3.1"/></g>
+    <g id="face">
+      <use href="#silh" fill="#3a2108" stroke="#3a2108" stroke-width="5.4" stroke-linejoin="round"/>
+      <use href="#silh" fill="#F2B21E"/>
+      <path d="M52.3 39.4A21.6 21.6 0 0 1 11.7 39.4" fill="none" stroke="#D9860F" stroke-width="4.6" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="18.6" fill="#B8700C"/>
+      <circle cx="32" cy="32.6" r="16.9" fill="#FFCB3F"/>
+      <path d="M11 21.5A22 22 0 0 1 25 10.2" fill="none" stroke="#FFF1B0" stroke-width="3.4" stroke-linecap="round"/>
+      <g stroke-linejoin="round">
+        <path transform="translate(0.9 1.1)" d="M22.4 43.6V21h6.2L35.4 33V21h6.2v22.6h-6.2L28.6 31.6v12Z" fill="#FFF3B8" stroke="#FFF3B8" stroke-width="1.2"/>
+        <path d="M22.4 43.6V21h6.2L35.4 33V21h6.2v22.6h-6.2L28.6 31.6v12Z" fill="#7A3C05" stroke="#7A3C05" stroke-width="1.2"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="32" cy="60" rx="20" ry="3" fill="#000" opacity=".35" filter="url(#sh)"/>
+  <!-- two coins falling, with short trails above them -->
+  <use href="#face" transform="translate(15 20) rotate(-22) scale(0.33) translate(-32 -32)"/>
+  <use href="#face" transform="translate(49 16.5) rotate(18) scale(0.3) translate(-32 -32)"/>
+  <path d="M13.5 4.5v4.2M16.5 7.5v2.4M49.5 2.5v3.6M46.5 5.5v2" stroke="#FFF1B0" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+  <!-- the cup: its dark inside, the coin that already landed in it, then the front of the bowl -->
+  <path d="M9 35.5A23 6 0 0 1 55 35.5A23 6 0 0 1 9 35.5Z" fill="#2a3858" stroke="#1c2740" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#face" transform="translate(32 30.5) rotate(-6) scale(0.46) translate(-32 -32)"/>
+  <path d="M9 35.5C9 47.6 19 56.2 32 56.2C45 56.2 55 47.6 55 35.5A23 6 0 0 1 9 35.5Z" fill="#8AA0C8" stroke="#1c2740" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <clipPath id="bowl"><path d="M9 35.5C9 47.6 19 56.2 32 56.2C45 56.2 55 47.6 55 35.5A23 6 0 0 1 9 35.5Z"/></clipPath>
+  <g clip-path="url(#bowl)">
+    <path d="M8 36L21 38 17 58 8 58Z" fill="#C3D2EE" opacity=".8"/>
+    <path d="M42 38L56 36 56 58 33 58C42 52 44 46 42 38Z" fill="#5B709C"/>
+  </g>
+  <!-- the gold lip of the cup -->
+  <path d="M9 35.5A23 6 0 0 0 55 35.5" fill="none" stroke="#1c2740" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M9 35.5A23 6 0 0 0 55 35.5" fill="none" stroke="#F2B21E" stroke-width="3" stroke-linecap="round"/>
+  <!-- the short stem and foot -->
+  <path d="M27 55.6H37L38.6 59.4H25.4Z" fill="#5B709C" stroke="#1c2740" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22.5 58.8H41.5a1.6 1.6 0 0 1 1.6 1.6v.2H20.9v-.2a1.6 1.6 0 0 1 1.6-1.6Z" fill="#F2B21E" stroke="#1c2740" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
